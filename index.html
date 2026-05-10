@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu</title>
+    <style>
+        body {
+            background-color: #fff5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px;
+            font-family: 'Courier New', Courier, monospace;
+            box-sizing: border-box;
+        }
+
+        #typewriter {
+            font-size: 1.3rem;
+            color: #d63384;
+            line-height: 1.6;
+            text-align: center;
+            white-space: pre-wrap; /* Biar teks otomatis pindah baris */
+        }
+
+        /* Kursor berkedip */
+        .cursor {
+            display: inline-block;
+            background-color: #d63384;
+            margin-left: 2px;
+            width: 10px;
+            height: 20px;
+            animation: blink 0.7s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="typewriter"></div><span class="cursor"></span>
+
+    <script>
+        const text = "Haiiiiii semangat tetep semangat ya buat pklnya dimanapun kamu berada semoga kamu bisa jalanin itu sebaik baiknya selama 6 bulan kedepan pasti bakal kerasa berat dan capek tapi di balik itu semua kamu pasti bisa aku bakal selalu ada di belakang kamu jadi kalo ada apa apa bilang aja ya semangat buat pklnya....🥰🥰";
+        let i = 0;
+        const speed = 100; // Kecepatan mengetik (ms)
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // Mulai animasi saat halaman dibuka
+        window.onload = typeWriter;
+    </script>
+
+</body>
+</html>
